@@ -1,0 +1,11 @@
+{
+  "id": "t-003",
+  "goal": "Add pytest coverage for src/foo.py matching existing pytest style. Cover add(a, b).",
+  "claimed_files": ["tests/test_foo.py"],
+  "read_allowlist": ["src/foo.py", "tests/conftest.py"],
+  "cwd": ".",
+  "constraints": ["Do not modify production code"],
+  "done_when": ["tests/test_foo.py exists", "pytest tests/test_foo.py -q passes"],
+  "timeout_s": 600,
+  "max_steps": 40
+}
