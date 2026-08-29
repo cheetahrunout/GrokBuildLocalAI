@@ -7,6 +7,11 @@ readme = "README.md"
 
 [project.scripts]
 local-worker = "worker.local_worker:main"
+bricklink-cart = "bricklink_cart.cli:main"
+
+[project.optional-dependencies]
+# Only bricklink-cart needs a browser; the worker does not.
+bricklink = ["playwright>=1.40"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

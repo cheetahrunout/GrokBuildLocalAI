@@ -1,0 +1,71 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Brick 2 x 4 : Part 3001 : BrickLink</title>
+<!-- A stand-in for BrickLink's "Lots For Sale" tab: same shapes, same
+     wording, none of the branding. Used by tests/test_browser_flow.py. -->
+<header>
+  <a href="/v2/globalcart.page">Cart <span id="_idCartItemCount">0</span></a>
+  <span>My Account</span>
+  <a href="/v2/logout.page">Log out</a>
+  <div>Shipping to: Netherlands</div>
+</header>
+
+<h1>Part 3001 : Brick 2 x 4</h1>
+
+<div id="_idColorFilter">
+  Color:
+  <select name="idColor">
+    <option value="7">Blue</option>
+    <option value="5" selected>Red</option>
+    <option value="3">Yellow</option>
+  </select>
+</div>
+
+<label><input type="checkbox" id="shipsToMe"> Sellers that ship to me</label>
+
+<table id="_idItemForSaleTable">
+  <tr><th>Cond</th><th>Description</th><th>Qty</th><th>Each</th><th>Store</th><th></th></tr>
+  <tr>
+    <td>New</td><td>Red Brick 2 x 4</td><td>Qty: 4</td><td>~EUR 0,0180</td>
+    <td><img alt="Netherlands" src="nl.png"><a href="/v2/store/home.page?p=tinylots">Tiny Lots</a></td>
+    <td><input type="text" size="3" value="1"><a href="#" onclick="addToCart(this);return false">Add to Cart</a></td>
+  </tr>
+  <tr>
+    <td>Used</td><td>Red Brick 2 x 4</td><td>Qty: 900</td><td>~EUR 0,0050</td>
+    <td><img alt="Netherlands" src="nl.png"><a href="/v2/store/home.page?p=usedworld">Used World</a></td>
+    <td><input type="text" size="3" value="1"><a href="#" onclick="addToCart(this);return false">Add to Cart</a></td>
+  </tr>
+  <tr>
+    <td>New</td><td>Red Brick 2 x 4</td><td>Qty: 250</td><td>~EUR 0,0320</td>
+    <td><img alt="Netherlands" src="nl.png"><a href="/v2/store/home.page?p=bigbricks">Big Bricks NL</a></td>
+    <td><input type="text" size="3" value="1"><a href="#" onclick="addToCart(this);return false">Add to Cart</a></td>
+  </tr>
+  <tr>
+    <td>New</td><td>Red Brick 2 x 4</td><td>Qty: 500</td><td>~EUR 0,0090</td>
+    <td><img alt="United States" src="us.png"><a href="/v2/store/home.page?p=faraway">Faraway Bricks</a>
+        <span>Does not ship to your country</span></td>
+    <td><input type="text" size="3" value="1"><a href="#" onclick="addToCart(this);return false">Add to Cart</a></td>
+  </tr>
+  <tr>
+    <td>New</td><td>Red Brick 2 x 4</td><td>Qty: 60</td><td>~EUR 0,0250</td>
+    <td><img alt="Germany" src="de.png"><a href="/v2/store/home.page?p=steinehaus">Steine Haus</a></td>
+    <td><input type="text" size="3" value="1"><a href="#" onclick="addToCart(this);return false">Add to Cart</a></td>
+  </tr>
+</table>
+
+<div id="toast"></div>
+
+<script>
+  // Mimics the site: the button reads the row's quantity box, updates the
+  // cart badge and prints a confirmation.
+  window.added = [];
+  function addToCart(el) {
+    var row = el.closest('tr');
+    var qty = parseInt(row.querySelector('input[type=text]').value, 10) || 0;
+    var store = row.querySelector('a[href*="store/home.page"]').innerText;
+    window.added.push({ store: store, qty: qty });
+    var badge = document.getElementById('_idCartItemCount');
+    badge.innerText = String(parseInt(badge.innerText, 10) + 1);
+    document.getElementById('toast').innerText = qty + ' item(s) added to cart';
+  }
+</script>

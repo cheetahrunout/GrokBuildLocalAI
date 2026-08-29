@@ -100,6 +100,15 @@ name = "Qwen 3.8 27B (local)"
 context_window = 131072
 ```
 
+## Also in this repo
+
+`bricklink-cart` — fills a BrickLink shopping cart from a CSV part list (new parts, sellers who ship to you, colour checked against the page). Unrelated to the local worker; see [BRICKLINK_CART.md](BRICKLINK_CART.md).
+
+```bash
+python -m bricklink_cart check examples/lego_namen.csv
+python -m bricklink_cart run examples/lego_namen.csv        # dry run
+```
+
 ## License
 
 MIT

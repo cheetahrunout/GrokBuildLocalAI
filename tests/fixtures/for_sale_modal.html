@@ -1,0 +1,37 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Plate 2 x 3 : Part 3021 : BrickLink</title>
+<!-- Variant where Add to Cart opens a quantity dialog instead of using an
+     inline box, and the cart badge only counts stores. -->
+<header><a href="/v2/globalcart.page">Cart <span class="cart-count">0</span></a><a href="/v2/logout.page">Log out</a></header>
+<h1>Yellow Plate 2 x 3</h1>
+<table>
+  <tr><th>Cond</th><th>Qty</th><th>Each</th><th>Store</th><th></th></tr>
+  <tr>
+    <td>New</td><td>Qty: 400</td><td>EUR 0.0400</td>
+    <td><img alt="Netherlands"><a href="/v2/store/home.page?p=platesnl">Plates NL</a></td>
+    <td><button onclick="openDialog(this)">Add to Cart</button></td>
+  </tr>
+</table>
+<div id="dlg" class="modal" style="display:none">
+  <p>How many would you like?</p>
+  <input type="text" id="dlgQty" value="1">
+  <button onclick="confirmAdd()">Add to Cart</button>
+  <button onclick="closeDialog()">Cancel</button>
+</div>
+<div id="toast"></div>
+<script>
+  window.added = [];
+  var pending = null;
+  function openDialog(btn) {
+    pending = btn.closest('tr').querySelector('a[href*="store/home.page"]').innerText;
+    document.getElementById('dlg').style.display = 'block';
+  }
+  function closeDialog() { document.getElementById('dlg').style.display = 'none'; }
+  function confirmAdd() {
+    var qty = parseInt(document.getElementById('dlgQty').value, 10) || 0;
+    window.added.push({ store: pending, qty: qty });
+    closeDialog();
+    document.getElementById('toast').innerText = 'Item added to cart';
+  }
+</script>
